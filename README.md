@@ -23,7 +23,7 @@ Work in progress. The CBIO 7501 capstone below is a small test version of it tha
 
 ### Reproduce
 
-Needs [Pixi](https://pixi.prefix.dev/latest/) and internet. Linux or macOS (Windows: WSL2).
+Needs [Pixi](https://pixi.prefix.dev/latest/) 0.83 or newer and internet. Linux or macOS (Windows: WSL2).
 
 ```bash
 git clone https://github.com/mo-hi-raa/hg008-reference-comparison.git
