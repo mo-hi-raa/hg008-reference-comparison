@@ -21,6 +21,8 @@ Work in progress. The CBIO 7501 capstone below is a small test version of it tha
 
 **Repository:** https://github.com/mo-hi-raa/hg008-reference-comparison · **Publication:** none yet
 
+**Slides (capstone presentation):** https://mo-hi-raa.github.io/hg008-reference-comparison/
+
 ### Reproduce
 
 Needs [Pixi](https://pixi.prefix.dev/latest/) 0.83 or newer and internet. Linux or macOS (Windows: WSL2).
