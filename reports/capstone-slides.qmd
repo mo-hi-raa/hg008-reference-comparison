@@ -1,0 +1,60 @@
+---
+title: "CBIO 7501 capstone project"
+subtitle: "HG008 tumour-normal pair, chr22"
+author: "Mohiraa Shafreen"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    width: 1400
+    height: 788
+    footer: "github.com/mo-hi-raa/hg008-reference-comparison"
+---
+
+## Lessons applied at each step {.smaller}
+
+| Step | Lessons | In the project |
+|------|---------|----------------|
+| 1. Set up | 02 Project organization<br>04 Git & GitHub | • Template folder layout, raw data kept read-only<br>• Changes merged through pull requests |
+| 2. Install tools | 05 Pixi<br>08 Containers | • `pixi.toml` + `pixi.lock` record the exact tool versions<br>• Dockerfile built from the lock file |
+| 3. Get data | 03 Data management & FAIR | • Download script, recorded sources, checksums |
+| 4. Run analysis | 09 Snakemake<br>10 Nextflow | • Align → call → compare, settings in `config.yaml`<br>• Same steps, same calls as Snakemake |
+| 5. Report | 06 Jupyter<br>07 Quarto | • Notebook exploring the calls<br>• Report computed when rendered |
+| 6. Share & check | 11 Documentation<br>12 Putting it all together | • README, LICENSE, CITATION.cff<br>• Reproduce Action, partner reproduction, v1.0.1 |
+
+## Question, result and how to reproduce it {.smaller}
+
+**Question:** How does the reference genome used for alignment affect somatic mutation calling in the HG008 tumour-normal pair?
+
+:::: {.columns}
+
+::: {.column width="55%"}
+**Capstone test**
+
+- **Reference:** GRCh38 (GIAB v3 build)
+- **Data:** Illumina reads from the tumour (HG008-T) and normal (HG008-N-D), 711 kb region of chr22
+- **Benchmark:** the 13 NIST v0.4 somatic mutations in this region
+- **Pipeline:** BWA-MEM alignment, Mutect2 tumour-normal calling, comparison with the benchmark
+:::
+
+::: {.column width="45%"}
+**Result**
+
+- **8** PASS calls from Mutect2
+- **7** of 13 benchmark mutations recovered
+- **6** missed, all of them indels
+- **1** call not in the benchmark
+- **Recall 0.54 · precision 0.88**
+:::
+
+::::
+
+**Reproduce from a clean clone:**
+
+```bash
+git clone https://github.com/mo-hi-raa/hg008-reference-comparison.git
+cd hg008-reference-comparison
+pixi run reproduce
+```
+
+**Key result:** the analysis reruns from a clean clone with one command, and the missed indels motivate the whole-genome comparison of four references.
